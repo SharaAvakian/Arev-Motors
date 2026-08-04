@@ -111,6 +111,18 @@ body {
   left: 0;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .icon-sprite {
   position: absolute;
   width: 0;
@@ -1248,7 +1260,7 @@ body {
   max-width: 260px;
 }
 
-.footer-col h4 {
+.footer-col h3 {
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -1307,13 +1319,8 @@ body {
 }
 
 /* ===================================================================
-   Legacy component styles retained for pages not yet restructured
-   (feature-strip block used on about.html "why choose us")
+   Feature grid — reused by about.html "why choose us" section
 =================================================================== */
-.feature-strip {
-  padding: 56px 0;
-}
-
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
