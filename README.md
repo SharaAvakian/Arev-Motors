@@ -1,6 +1,6 @@
 # Arev Motors
 
-Marketing site for Arev Motors, an electric vehicle dealership in Yerevan, Armenia. Homepage, vehicle inventory, services, about, and contact pages.
+Marketing site for Arev Motors, an electric vehicle dealership in Yerevan, Armenia. Homepage, vehicle inventory, parts, tuning, services, about, and contact pages.
 
 ## Tech stack
 
@@ -16,16 +16,21 @@ Practical effect on this README: there is no `npm install`, no build command, an
 .
 ├── index.html            Homepage
 ├── cars.html              Vehicle inventory
+├── parts.html              Auto parts (filterable, searchable — informational, not a store)
+├── tuning.html             Tuning categories, before/after comparison, performance visualization
 ├── services.html          Services
 ├── about.html              About Arev Motors
-├── contact.html            Contact page
+├── contact.html            Contact page (includes the inquiry form)
+├── 404.html                Branded not-found page
+├── robots.txt              Crawler rules, points at sitemap.xml
+├── sitemap.xml             Static sitemap listing all 8 pages
 ├── css/
 │   └── styles.css          All site styles (one file, organized by section)
 ├── js/
-│   └── main.js              Nav toggle, scroll-reveal animation, hero parallax
+│   └── main.js              Nav toggle, scroll-reveal, hero parallax, parts filter/search, compare slider, stat bars, contact form
 ├── assets/
 │   ├── favicon.svg
-│   └── images/                Vehicle photography
+│   └── images/                Vehicle, parts, and tuning photography (each with a matching `-600w` variant for responsive `srcset`)
 ├── deploy/
 │   └── nginx.conf.template   Nginx site config, filled in by setup.sh
 ├── setup.sh                Installs and configures Nginx on a fresh server
@@ -34,7 +39,25 @@ Practical effect on this README: there is no `npm install`, no build command, an
 └── .env.example             Deployment configuration template
 ```
 
-Each HTML page is self-contained (its own `<svg>` icon sprite, its own `<head>`); there's no templating layer. This is the right structure for five pages. If the page count grows significantly, revisit.
+Each HTML page is self-contained (its own `<svg>` icon sprite, its own `<head>`); there's no templating layer. This is the right structure for eight pages. If the page count grows significantly, revisit.
+
+## Notable client-side features
+
+All implemented in vanilla JS with no dependencies — see `js/main.js`.
+
+- **Parts search & filter, synced to the URL** — `parts.html` filters its card grid by category pill and free-text search (matched against a `data-keywords` attribute on each card), entirely client-side. The active category and query are mirrored into the URL (`?category=brakes&q=pads`) via `history.replaceState`, so a filtered view is shareable and bookmarkable — reloading or pasting the link restores the same filtered state. There are no prices, cart, or checkout — parts are informational, matching the rest of the site.
+- **Before/after comparison slider** — `tuning.html`'s Aero & Styling section uses one photo with two different CSS `filter` treatments (not two separate photos) behind a clip-path reveal, dragged via the Pointer Events API so it works uniformly with mouse, touch, and pen. Fully keyboard-operable (`role="slider"`, arrow keys).
+- **Animated performance stat bars** — width-based bars on the Tuning page that animate in via `IntersectionObserver` when scrolled into view, respecting `prefers-reduced-motion`.
+- **Scroll-reveal** — fade/rise-in animation on major sections and card grids as they enter the viewport, staggered per group, skipped entirely under `prefers-reduced-motion`.
+- **Contact form, no backend required** — `contact.html`'s form builds a `mailto:` link from the entered name/email/subject/message and hands off to the visitor's own email app on submit. Nothing is transmitted from the page itself; there's no server to receive it. Required fields use native HTML5 validation (`required`, `:user-invalid` styling) rather than any JS validation library.
+- **Cross-document View Transitions** — a single CSS rule (`@view-transition { navigation: auto; }`) enables the browser's native page-to-page transition animation on supporting browsers (Chrome 126+). Everywhere else it's silently ignored and pages navigate exactly as before — no JS, no fallback code needed either way.
+- **Responsive images** — every content photo ships a `-600w` companion alongside the ~1000px original, wired up via `srcset`/`sizes` so narrow viewports download the smaller file instead of the desktop one.
+
+## SEO & discoverability
+
+- **Open Graph / Twitter Card meta** on every page (`og:title`, `og:description`, `og:image`, `twitter:card`, etc.), plus a `<link rel="canonical">`. Sharing any page link in Slack/WhatsApp/social shows a proper preview card instead of nothing. The share image (`assets/images/og-image.jpg`) is a rendered brand card, not a cropped vehicle photo — vehicle photos on this site are all portrait-oriented and don't crop cleanly to the 1200×630 social-card aspect ratio.
+- **JSON-LD structured data** (`schema.org/AutomotiveBusiness`) on `index.html` and `contact.html` — address, phone, email, and hours, so this is eligible to show up properly in Google's local/Maps results. Pure metadata, no visible change.
+- **`sitemap.xml` / `robots.txt`** at the project root, both pointing at `https://arevmotors.am` — update the domain in both files (and in every page's canonical/OG URLs) if the real domain ends up different.
 
 ## Local development
 
@@ -139,9 +162,9 @@ This template is often requested for Node.js apps, where PM2 or a custom systemd
 
 - No build step, so "does it build" reduces to "are the files valid" — verified by loading every page in a real browser and checking the console (see below).
 - No dependencies to update or audit — there are none.
-- CSS/JS were audited for dead code before this was written (an orphaned rule from an earlier design iteration was found and removed).
+- CSS/JS are periodically audited for dead code (every class defined in `styles.css` is checked against actual usage in the HTML; unused rules are removed or wired up, not left in place).
 - Headings follow a consistent, non-skipping hierarchy (h1 → h2 → h3) on every page for screen-reader navigation; a couple of sections got a visually-hidden `<h2>` purely to keep that hierarchy intact without changing the visible design.
-- Color contrast checked against WCAG AA (body text is 7.3:1 against the background; everything else is higher).
+- Color contrast checked against WCAG AA (4.5:1 minimum for normal text). Worst case on the site is body text on a card surface at 4.68:1; most text is well above that (body text on the page background is 5.88:1, headings 14.9:1).
 
 ## Troubleshooting
 
