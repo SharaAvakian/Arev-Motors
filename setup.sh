@@ -53,6 +53,11 @@ fi
 # ---------------------------------------------------------------------
 echo "==> Writing Nginx site config"
 SERVER_NAME="${DOMAIN_NAME:-_}"
+if [[ -n "${DOMAIN_NAME}" ]]; then
+  # Serve both the bare domain and www so visitors land on the site
+  # either way, instead of only the exact form DNS was pointed at.
+  SERVER_NAME="${DOMAIN_NAME} www.${DOMAIN_NAME}"
+fi
 
 sed \
   -e "s#__DOMAIN_NAME__#${SERVER_NAME}#g" \
@@ -89,10 +94,11 @@ if [[ "${ENABLE_HTTPS}" == "true" ]]; then
     echo "    Set DOMAIN_NAME in .env to a domain that already points at this server, then run:"
     echo "    sudo certbot --nginx -d your-domain.com"
   else
-    echo "==> Requesting HTTPS certificate for ${DOMAIN_NAME}"
-    certbot --nginx -d "${DOMAIN_NAME}" --non-interactive --agree-tos -m "admin@${DOMAIN_NAME}" --redirect || {
-      echo "==> certbot failed — this usually means DNS for ${DOMAIN_NAME} isn't pointed at this server yet."
-      echo "    The site is still up over HTTP. Once DNS is ready, run: sudo certbot --nginx -d ${DOMAIN_NAME}"
+    echo "==> Requesting HTTPS certificate for ${DOMAIN_NAME} and www.${DOMAIN_NAME}"
+    certbot --nginx -d "${DOMAIN_NAME}" -d "www.${DOMAIN_NAME}" --non-interactive --agree-tos -m "admin@${DOMAIN_NAME}" --redirect || {
+      echo "==> certbot failed — this usually means DNS for ${DOMAIN_NAME} and/or www.${DOMAIN_NAME} isn't pointed at this server yet."
+      echo "    The site is still up over HTTP. Once DNS is ready, run:"
+      echo "    sudo certbot --nginx -d ${DOMAIN_NAME} -d www.${DOMAIN_NAME}"
     }
   fi
 fi
