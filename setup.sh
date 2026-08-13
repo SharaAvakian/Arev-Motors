@@ -95,7 +95,7 @@ if [[ "${ENABLE_HTTPS}" == "true" ]]; then
     echo "    sudo certbot --nginx -d your-domain.com"
   else
     echo "==> Requesting HTTPS certificate for ${DOMAIN_NAME} and www.${DOMAIN_NAME}"
-    certbot --nginx -d "${DOMAIN_NAME}" -d "www.${DOMAIN_NAME}" --non-interactive --agree-tos -m "admin@${DOMAIN_NAME}" --redirect || {
+    certbot --nginx -d "${DOMAIN_NAME}" -d "www.${DOMAIN_NAME}" --expand --non-interactive --agree-tos -m "admin@${DOMAIN_NAME}" --redirect || {
       echo "==> certbot failed — this usually means DNS for ${DOMAIN_NAME} and/or www.${DOMAIN_NAME} isn't pointed at this server yet."
       echo "    The site is still up over HTTP. Once DNS is ready, run:"
       echo "    sudo certbot --nginx -d ${DOMAIN_NAME} -d www.${DOMAIN_NAME}"
