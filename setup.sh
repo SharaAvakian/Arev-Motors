@@ -95,7 +95,20 @@ if [[ "${ENABLE_HTTPS}" == "true" ]]; then
     echo "    sudo certbot --nginx -d your-domain.com"
   else
     echo "==> Requesting HTTPS certificate for ${DOMAIN_NAME} and www.${DOMAIN_NAME}"
-    certbot --nginx -d "${DOMAIN_NAME}" -d "www.${DOMAIN_NAME}" --expand --non-interactive --agree-tos -m "admin@${DOMAIN_NAME}" --redirect || {
+    certbot --nginx -d "${DOMAIN_NAME}" -d "www.${DOMAIN_NAME}" --expand --non-interactive --agree-tos -m "admin@${DOMAIN_NAME}" --redirect && {
+      # Certbot's nginx plugin doesn't turn on HTTP/2 or HSTS by itself —
+      # both are safe, standard additions once HTTPS is confirmed working,
+      # so add them here rather than leaving it as a manual follow-up step.
+      echo "==> Enabling HTTP/2 and HSTS"
+      sed -i \
+        -e 's/listen \[::\]:443 ssl ipv6only=on;$/listen [::]:443 ssl http2 ipv6only=on;/' \
+        -e 's/listen 443 ssl;$/listen 443 ssl http2;/' \
+        /etc/nginx/sites-available/arev-motors
+      grep -q "Strict-Transport-Security" /etc/nginx/sites-available/arev-motors || sed -i \
+        '/add_header Referrer-Policy/a\    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;' \
+        /etc/nginx/sites-available/arev-motors
+      nginx -t && systemctl reload nginx
+    } || {
       echo "==> certbot failed — this usually means DNS for ${DOMAIN_NAME} and/or www.${DOMAIN_NAME} isn't pointed at this server yet."
       echo "    The site is still up over HTTP. Once DNS is ready, run:"
       echo "    sudo certbot --nginx -d ${DOMAIN_NAME} -d www.${DOMAIN_NAME}"
