@@ -4,9 +4,9 @@
 :root {
   --bg: #272727;
   --surface: #373738;
-  --surface-2: #404043;
-  --accent: #08e77a;
-  --accent-dark: #08c96b;
+  --surface-2: #3e3e41;
+  --accent: #80bb3c;
+  --accent-dark: #6d9f33;
   --heading: #ffffff;
   --body: #a2a2a8;
   --border: #4b4b4d;
@@ -164,10 +164,6 @@ body {
   flex-shrink: 0;
 }
 
-.accent-text {
-  color: var(--accent);
-}
-
 .container {
   width: 100%;
   max-width: var(--container-w);
@@ -285,13 +281,22 @@ body {
 }
 
 /* ===================================================================
-   Logo mark — hex badge + bolt monogram
-   (colors are baked in as SVG presentation attributes on the symbol's
-   own shapes, not CSS classes — class selectors targeting elements
-   inside a <symbol> don't reliably apply through <use> in Chromium)
+   Logo — official brand assets (provided by the company, not designed
+   in-code). logo-mark.png is a cropped, high-contrast detail of the
+   full logo for tiny slots (favicon-adjacent sizes) where the full
+   lockup isn't legible. logo-full*.jpg is the full lockup with its
+   background remapped to match whatever surface it sits on (page bg
+   for the footer, the header's translucent near-black glass for the
+   header) since the source has a flat black background baked in.
 =================================================================== */
 .logo-mark {
   flex-shrink: 0;
+}
+
+.header-logo {
+  display: block;
+  height: 40px;
+  width: auto;
 }
 
 /* ===================================================================
@@ -457,13 +462,6 @@ body {
   flex-shrink: 0;
 }
 
-.brand-name {
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: var(--heading);
-  letter-spacing: -0.01em;
-}
-
 .main-nav {
   display: flex;
   align-items: center;
@@ -562,7 +560,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(60% 70% at 8% 15%, rgba(0, 230, 118, 0.07) 0%, transparent 60%);
+  background: radial-gradient(60% 70% at 8% 15%, rgba(128, 187, 60, 0.09) 0%, transparent 60%);
   pointer-events: none;
 }
 
@@ -620,13 +618,16 @@ body {
   object-position: center 60%;
   transform: translateY(var(--parallax-y, 0px)) scale(var(--parallax-scale, 1.08));
   transition: transform 0.1s linear;
+  filter: contrast(1.08) saturate(0.9);
 }
 
 .hero-art::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, transparent 30%, rgba(10, 10, 10, 0.3) 100%), linear-gradient(90deg, rgba(10, 10, 10, 0.45) 0%, transparent 22%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, transparent 30%, rgba(10, 10, 10, 0.3) 100%),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.45) 0%, transparent 22%),
+    linear-gradient(0deg, rgba(128, 187, 60, 0.14) 0%, transparent 38%);
   pointer-events: none;
 }
 
@@ -767,7 +768,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(55% 55% at 82% 0%, rgba(0, 230, 118, 0.07) 0%, transparent 65%);
+  background: radial-gradient(55% 55% at 82% 0%, rgba(128, 187, 60, 0.09) 0%, transparent 65%);
   pointer-events: none;
 }
 
@@ -1415,7 +1416,7 @@ select.form-input {
   padding: 56px 48px;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border);
-  background: radial-gradient(90% 160% at 12% 15%, rgba(0, 230, 118, 0.06) 0%, transparent 70%), var(--surface);
+  background: radial-gradient(90% 160% at 12% 15%, rgba(128, 187, 60, 0.08) 0%, transparent 70%), var(--surface);
   overflow: hidden;
 }
 
@@ -1499,6 +1500,17 @@ select.form-input {
   font-size: 0.88rem;
   line-height: 1.6;
   max-width: 260px;
+}
+
+.footer-brand {
+  display: block;
+}
+
+.footer-logo {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
 }
 
 .footer-col h3 {
