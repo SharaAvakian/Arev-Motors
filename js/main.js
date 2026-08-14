@@ -286,7 +286,6 @@
 
     handle.setAttribute('tabindex', '0');
     handle.setAttribute('role', 'slider');
-    handle.setAttribute('aria-label', 'Drag to compare stock and tuned');
     handle.setAttribute('aria-valuemin', '0');
     handle.setAttribute('aria-valuemax', '100');
     handle.setAttribute('aria-valuenow', '50');

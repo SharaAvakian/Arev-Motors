@@ -28,6 +28,13 @@
   --header-h: 72px;
 }
 
+/* Inter has no Armenian glyphs — Armenian pages (<html lang="hy">) load
+   Noto Sans Armenian separately and use it first here. Falls through to
+   Inter for any Latin/numeral characters on the same page. */
+html[lang="hy"] {
+  --font-sans: "Noto Sans Armenian", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
 /* ===================================================================
    Cross-document view transitions — native browser support only
    (Chrome 126+); everywhere else this is silently ignored and pages
@@ -517,6 +524,39 @@ body {
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
+}
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.lang-link {
+  color: var(--body);
+  transition: color 0.2s ease;
+}
+
+.lang-link:hover {
+  color: var(--heading);
+}
+
+.lang-link.is-active {
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.lang-divider {
+  color: var(--border);
+  font-size: 0.7rem;
+}
+
+.lang-switch-nav {
+  display: none;
 }
 
 .header-phone {
@@ -2351,6 +2391,19 @@ select.form-input {
     padding-top: 20px;
     border-top: 1px solid var(--border-soft);
     color: var(--accent);
+  }
+
+  .lang-switch {
+    display: none;
+  }
+
+  .lang-switch-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
   }
 
   .menu-toggle {

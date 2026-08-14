@@ -1,38 +1,198 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://arevmotors.am/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/" />
   </url>
+  <url>
+    <loc>https://arevmotors.am/hy/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/" />
+  </url>
+  <url>
+    <loc>https://arevmotors.am/ru/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/" />
+  </url>
+
   <url>
     <loc>https://arevmotors.am/cars.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/cars.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/cars.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/cars.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/cars.html" />
   </url>
+  <url>
+    <loc>https://arevmotors.am/hy/cars.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/cars.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/cars.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/cars.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/cars.html" />
+  </url>
+  <url>
+    <loc>https://arevmotors.am/ru/cars.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/cars.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/cars.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/cars.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/cars.html" />
+  </url>
+
   <url>
     <loc>https://arevmotors.am/parts.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/parts.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/parts.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/parts.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/parts.html" />
   </url>
+  <url>
+    <loc>https://arevmotors.am/hy/parts.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/parts.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/parts.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/parts.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/parts.html" />
+  </url>
+  <url>
+    <loc>https://arevmotors.am/ru/parts.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/parts.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/parts.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/parts.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/parts.html" />
+  </url>
+
   <url>
     <loc>https://arevmotors.am/tuning.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/tuning.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/tuning.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/tuning.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/tuning.html" />
   </url>
+  <url>
+    <loc>https://arevmotors.am/hy/tuning.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/tuning.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/tuning.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/tuning.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/tuning.html" />
+  </url>
+  <url>
+    <loc>https://arevmotors.am/ru/tuning.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/tuning.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/tuning.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/tuning.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/tuning.html" />
+  </url>
+
   <url>
     <loc>https://arevmotors.am/services.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/services.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/services.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/services.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/services.html" />
   </url>
+  <url>
+    <loc>https://arevmotors.am/hy/services.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/services.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/services.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/services.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/services.html" />
+  </url>
+  <url>
+    <loc>https://arevmotors.am/ru/services.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/services.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/services.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/services.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/services.html" />
+  </url>
+
   <url>
     <loc>https://arevmotors.am/about.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/about.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/about.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/about.html" />
   </url>
+  <url>
+    <loc>https://arevmotors.am/hy/about.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/about.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/about.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/about.html" />
+  </url>
+  <url>
+    <loc>https://arevmotors.am/ru/about.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/about.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/about.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/about.html" />
+  </url>
+
   <url>
     <loc>https://arevmotors.am/contact.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/contact.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/contact.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/contact.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/contact.html" />
+  </url>
+  <url>
+    <loc>https://arevmotors.am/hy/contact.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/contact.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/contact.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/contact.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/contact.html" />
+  </url>
+  <url>
+    <loc>https://arevmotors.am/ru/contact.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arevmotors.am/contact.html" />
+    <xhtml:link rel="alternate" hreflang="hy" href="https://arevmotors.am/hy/contact.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arevmotors.am/ru/contact.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arevmotors.am/contact.html" />
   </url>
 </urlset>
