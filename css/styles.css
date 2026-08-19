@@ -792,8 +792,7 @@ body {
   padding: 6px 14px 6px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--chrome-border-soft);
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.62);
   font-size: 0.66rem;
   font-weight: 700;
   text-transform: uppercase;
