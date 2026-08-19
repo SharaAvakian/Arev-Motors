@@ -724,9 +724,19 @@ body {
 
 .hero-copy {
   max-width: 620px;
-  /* Belt-and-suspenders on top of the scrim gradient: a photo's exact
-     brightness under any given piece of text can't be fully predicted,
-     so a soft shadow keeps every line legible regardless. */
+}
+
+/* Belt-and-suspenders on top of the scrim gradient: a photo's exact
+   brightness under any given piece of text can't be fully predicted,
+   so a soft shadow keeps every line legible regardless. Scoped to the
+   static text only — never the buttons, which already transform and
+   sweep on hover, and a blurred shadow repainting through that
+   transition is what was actually causing the "ghosting" artifact. */
+.hero .eyebrow-label,
+.hero-title,
+.hero-subtext,
+.hero-stat dt,
+.hero-stat dd {
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
 }
 
