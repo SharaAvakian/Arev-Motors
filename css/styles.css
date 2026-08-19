@@ -506,9 +506,11 @@ body {
   height: var(--header-h);
   display: flex;
   align-items: center;
-  background: rgba(15, 16, 14, 0.86);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  /* Solid, not translucent: a glass header over a photo (then over the
+     page's own scrolled content) never renders the same color twice,
+     and the logo's flat background can only be color-matched to one
+     fixed value. Opaque chrome-bg keeps that match exact everywhere. */
+  background: var(--chrome-bg);
   border-bottom: 1px solid var(--chrome-border-soft);
 }
 
@@ -701,7 +703,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(10, 11, 8, 0.78) 0%, rgba(10, 11, 8, 0.15) 42%, rgba(10, 11, 8, 0.35) 100%),
+  background: linear-gradient(0deg, rgba(10, 11, 8, 0.8) 0%, rgba(10, 11, 8, 0.58) 60%, rgba(10, 11, 8, 0.18) 85%, rgba(10, 11, 8, 0.32) 100%),
     radial-gradient(70% 55% at 12% 100%, rgba(128, 187, 60, 0.22) 0%, transparent 62%);
   opacity: clamp(0, calc(1 - var(--hero-progress, 0)), 1);
   transition: opacity 0.15s linear;
@@ -722,6 +724,10 @@ body {
 
 .hero-copy {
   max-width: 620px;
+  /* Belt-and-suspenders on top of the scrim gradient: a photo's exact
+     brightness under any given piece of text can't be fully predicted,
+     so a soft shadow keeps every line legible regardless. */
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
 }
 
 .hero-title {
@@ -847,6 +853,14 @@ body {
 
 .hero .text-link {
   color: var(--chrome-heading);
+}
+
+.hero .eyebrow::before {
+  background: var(--chrome-border);
+}
+
+.hero .eyebrow-label {
+  color: var(--chrome-body);
 }
 
 /* ===================================================================
