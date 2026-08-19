@@ -512,6 +512,15 @@ body {
      fixed value. Opaque chrome-bg keeps that match exact everywhere. */
   background: var(--chrome-bg);
   border-bottom: 1px solid var(--chrome-border-soft);
+  /* Force a stable GPU compositing layer up front. Without this, Chrome
+     promotes/demotes the sticky header to its own layer on demand as
+     nested hover transitions (nav-link, icon-btn, theme-toggle) fire,
+     and that layer churn can paint a stray black frame over the header
+     and the hero behind it during the hand-off. Pre-promoting removes
+     the churn instead of masking its result. */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  isolation: isolate;
 }
 
 .header-inner {
