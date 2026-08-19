@@ -36,20 +36,43 @@
     });
   });
 
-  /* ---------------- Hero parallax + subtle Ken Burns zoom ---------------- */
-  const heroPhoto = document.querySelector('.hero-photo');
-  const heroMedia = document.querySelector('.hero-media');
+  /* ---------------- Light/dark theme toggle ---------------- */
+  const themeToggle = document.getElementById('themeToggle');
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+
+      try {
+        localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      } catch (err) {
+        /* localStorage unavailable (private browsing, disabled storage) — the
+           toggle still works for the current page view, it just won't persist. */
+      }
+    });
+  }
+
+  /* ---------------- Hero: scroll-driven slide + fade exit ----------------
+     --hero-progress goes from 0 (top of page) to 1 (hero fully scrolled
+     past); every transform and opacity in the hero's CSS derives from
+     this one value, so the image and copy recede together as the
+     visitor scrolls into the rest of the page. */
+  const hero = document.querySelector('.hero');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (heroPhoto && heroMedia && !reducedMotion) {
+  if (hero && !reducedMotion) {
     let heroTicking = false;
 
-    const updateParallax = () => {
-      const rect = heroMedia.getBoundingClientRect();
-      const travel = window.innerHeight + rect.height;
-      const progress = Math.min(Math.max((window.innerHeight - rect.top) / travel, 0), 1);
-      heroPhoto.style.setProperty('--parallax-y', `${(progress - 0.5) * 40}px`);
-      heroPhoto.style.setProperty('--parallax-scale', `${1.08 + progress * 0.06}`);
+    const updateHeroProgress = () => {
+      const rect = hero.getBoundingClientRect();
+      const progress = Math.min(Math.max(-rect.top / rect.height, 0), 1);
+      hero.style.setProperty('--hero-progress', progress.toFixed(3));
       heroTicking = false;
     };
 
@@ -57,14 +80,14 @@
       'scroll',
       () => {
         if (!heroTicking) {
-          requestAnimationFrame(updateParallax);
+          requestAnimationFrame(updateHeroProgress);
           heroTicking = true;
         }
       },
       { passive: true }
     );
 
-    updateParallax();
+    updateHeroProgress();
   }
 
   /* ---------------- Scroll reveal: fade + rise + soften, staggered per group ---------------- */
@@ -86,17 +109,12 @@
   });
 
   const singleReveals = document.querySelectorAll(
-    '.hero-float-card, .section-head, .statement-inner, .about-content p, .brand-strip-label, .brand-track'
+    '.section-head, .statement-inner, .about-content p, .brand-strip-label, .brand-track'
   );
 
   singleReveals.forEach((el) => el.classList.add('reveal'));
 
-  const heroFloatCard = document.querySelector('.hero-float-card');
-  if (heroFloatCard) {
-    heroFloatCard.style.transitionDelay = '260ms';
-  }
-
-  document.querySelectorAll('.hero-art').forEach((el) => el.classList.add('reveal-scale'));
+  document.querySelectorAll('.hero-media').forEach((el) => el.classList.add('reveal-scale'));
 
   // The featured vehicle and CTA banners are the one or two focal points per
   // page — they get the emphasis glow instead of the standard grid fade-in.

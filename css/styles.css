@@ -1,16 +1,45 @@
 /* ===================================================================
    Arev Motors — Design tokens
+
+   Two token families:
+   - Page tokens (--bg, --surface, --heading, --body, --border, --accent,
+     --accent-ink, --shadow-lift) flip between light and dark below.
+     Light is the default appearance; dark is opt-in only, set by the
+     toggle in js/main.js writing [data-theme="dark"] to <html> and
+     persisted in localStorage. This intentionally does not read
+     prefers-color-scheme — the toggle is the only way to reach dark.
+   - Chrome tokens (--chrome-*) stay fixed to the brand's dark palette
+     in both themes. The header, footer, mobile nav drawer, hero
+     overlay, and the two full-bleed accent bands (CTA banner, brand
+     strip) all read these instead, so the logo's dark surroundings
+     stay dark regardless of which page theme is active.
 =================================================================== */
 :root {
-  --bg: #272727;
-  --surface: #373738;
-  --surface-2: #3e3e41;
+  --bg: #f7f7f2;
+  --surface: #ffffff;
+  --surface-2: #eef0e6;
+  --heading: #1a1c14;
+  --body: #5d6055;
+  --border: #dfe2d6;
+  --border-soft: rgba(23, 26, 15, 0.08);
+  --hover-tint: rgba(23, 26, 15, 0.05);
+  --chip-bg: rgba(23, 26, 15, 0.06);
+  --ink-stroke: rgba(23, 26, 15, 0.12);
+  --ink-stroke-strong: rgba(23, 26, 15, 0.3);
+  --shadow-lift: 0 20px 40px -22px rgba(23, 26, 15, 0.22);
+
   --accent: #80bb3c;
   --accent-dark: #6d9f33;
-  --heading: #ffffff;
-  --body: #a2a2a8;
-  --border: #4b4b4d;
-  --border-soft: rgba(255, 255, 255, 0.1);
+  --accent-ink: #4f7d24;
+  --accent-ink-dark: #3f6519;
+
+  --chrome-bg: #1e1e1f;
+  --chrome-surface: #2a2a2c;
+  --chrome-heading: #ffffff;
+  --chrome-body: #a2a2a8;
+  --chrome-border: rgba(255, 255, 255, 0.14);
+  --chrome-border-soft: rgba(255, 255, 255, 0.1);
+  --chrome-hover-tint: rgba(255, 255, 255, 0.06);
 
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
@@ -26,6 +55,24 @@
 
   --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
   --header-h: 72px;
+}
+
+:root[data-theme="dark"] {
+  --bg: #272727;
+  --surface: #373738;
+  --surface-2: #3e3e41;
+  --heading: #ffffff;
+  --body: #a2a2a8;
+  --border: #4b4b4d;
+  --border-soft: rgba(255, 255, 255, 0.1);
+  --hover-tint: rgba(255, 255, 255, 0.06);
+  --chip-bg: rgba(255, 255, 255, 0.06);
+  --ink-stroke: rgba(255, 255, 255, 0.14);
+  --ink-stroke-strong: rgba(255, 255, 255, 0.38);
+  --shadow-lift: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+
+  --accent-ink: #80bb3c;
+  --accent-ink-dark: #6d9f33;
 }
 
 /* Inter has no Armenian glyphs — Armenian pages (<html lang="hy">) load
@@ -122,7 +169,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -190,7 +237,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.08) 50%, transparent 60%);
+  background: linear-gradient(115deg, transparent 40%, var(--ink-stroke) 50%, transparent 60%);
   transform: translateX(-120%);
   pointer-events: none;
 }
@@ -257,13 +304,13 @@ body {
 
 @keyframes emphasis-pulse {
   0% {
-    box-shadow: 0 0 0 rgba(8, 231, 122, 0);
+    box-shadow: 0 0 0 rgba(128, 187, 60, 0);
   }
   40% {
-    box-shadow: 0 0 48px 6px rgba(8, 231, 122, 0.16);
+    box-shadow: 0 0 48px 6px rgba(128, 187, 60, 0.16);
   }
   100% {
-    box-shadow: 0 0 0 rgba(8, 231, 122, 0);
+    box-shadow: 0 0 0 rgba(128, 187, 60, 0);
   }
 }
 
@@ -323,7 +370,7 @@ body {
   font-weight: 500;
   letter-spacing: 0.04em;
   white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 rgba(8, 231, 122, 0);
+  box-shadow: inset 0 1px 0 var(--hover-tint), 0 0 0 rgba(128, 187, 60, 0);
   transition: transform 0.3s var(--ease-standard), background-color 0.4s ease, border-color 0.4s ease,
     color 0.4s ease, box-shadow 0.4s ease;
 }
@@ -364,14 +411,14 @@ body {
 .btn-solid {
   background: transparent;
   color: var(--heading);
-  border: 1px solid rgba(255, 255, 255, 0.38);
+  border: 1px solid var(--ink-stroke-strong);
 }
 
 .btn-solid:hover {
   background: var(--accent);
   border-color: var(--accent);
   color: #0d1e15;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 14px 28px -12px rgba(8, 231, 122, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 14px 28px -12px rgba(128, 187, 60, 0.45);
 }
 
 .btn-solid:active {
@@ -430,9 +477,18 @@ body {
 }
 
 .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--hover-tint);
   color: var(--heading);
   box-shadow: 0 0 0 1px var(--border-soft);
+}
+
+/* Icon buttons living in permanently-dark chrome (header, footer) always
+   get the white-based hover tint, regardless of the page theme. */
+.site-header .icon-btn:hover,
+.site-footer .icon-btn:hover {
+  background: var(--chrome-hover-tint);
+  color: var(--chrome-heading);
+  box-shadow: 0 0 0 1px var(--chrome-border-soft);
 }
 
 .icon-btn:active {
@@ -440,7 +496,8 @@ body {
 }
 
 /* ===================================================================
-   Header — thin, glass, nearly weightless
+   Header — thin, glass, nearly weightless. Always dark chrome: the
+   logo lives here, so it stays on brand-dark regardless of page theme.
 =================================================================== */
 .site-header {
   position: sticky;
@@ -449,10 +506,10 @@ body {
   height: var(--header-h);
   display: flex;
   align-items: center;
-  background: rgba(8, 8, 9, 0.6);
+  background: rgba(15, 16, 14, 0.86);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--chrome-border-soft);
 }
 
 .header-inner {
@@ -482,7 +539,7 @@ body {
   font-size: 0.83rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: var(--body);
+  color: var(--chrome-body);
   transition: color 0.25s ease;
 }
 
@@ -500,7 +557,7 @@ body {
 }
 
 .nav-link:hover {
-  color: var(--heading);
+  color: var(--chrome-heading);
 }
 
 .nav-link:hover::after {
@@ -508,7 +565,7 @@ body {
 }
 
 .nav-link.is-active {
-  color: var(--heading);
+  color: var(--chrome-heading);
 }
 
 .nav-link.is-active::after {
@@ -537,12 +594,12 @@ body {
 }
 
 .lang-link {
-  color: var(--body);
+  color: var(--chrome-body);
   transition: color 0.2s ease;
 }
 
 .lang-link:hover {
-  color: var(--heading);
+  color: var(--chrome-heading);
 }
 
 .lang-link.is-active {
@@ -551,7 +608,7 @@ body {
 }
 
 .lang-divider {
-  color: var(--border);
+  color: var(--chrome-border);
   font-size: 0.7rem;
 }
 
@@ -566,66 +623,123 @@ body {
   padding: 7px 10px;
   font-size: 0.82rem;
   font-weight: 500;
-  color: var(--body);
+  color: var(--chrome-body);
   border-radius: var(--radius-sm);
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .header-phone:hover {
-  color: var(--heading);
-  background: rgba(255, 255, 255, 0.05);
+  color: var(--chrome-heading);
+  background: var(--chrome-hover-tint);
 }
 
 .menu-toggle {
   display: none;
 }
 
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  color: var(--chrome-body);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--chrome-hover-tint);
+  color: var(--chrome-heading);
+}
+
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: block;
+}
+
 /* ===================================================================
-   Hero — asymmetric split, bleeding photography, floating overlap card
+   Hero — full-bleed photo directly under the header. js/main.js drives
+   --hero-progress (0 → 1) from scroll position; every transform/opacity
+   below derives from that one value, so the image and copy slide and
+   fade away together as the visitor scrolls into the rest of the page.
+   Text and controls sit in the permanently-dark chrome layer, since
+   they're overlaid on a photo regardless of the page's own theme.
 =================================================================== */
 .hero {
   position: relative;
+  height: calc(100vh - var(--header-h));
+  min-height: 560px;
   overflow: hidden;
 }
 
-.hero-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 620px) 1fr;
-  align-items: center;
-  min-height: calc(100vh - var(--header-h));
+.hero-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
 
-.hero-grid::before {
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: contrast(1.08) saturate(0.92);
+  opacity: clamp(0, calc(1 - var(--hero-progress, 0)), 1);
+  transform: translateY(calc(var(--hero-progress, 0) * -10%)) scale(calc(1.04 + var(--hero-progress, 0) * 0.08));
+  transition: transform 0.15s linear, opacity 0.15s linear;
+}
+
+.hero-media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(60% 70% at 8% 15%, rgba(128, 187, 60, 0.09) 0%, transparent 60%);
+  background: linear-gradient(0deg, rgba(10, 11, 8, 0.78) 0%, rgba(10, 11, 8, 0.15) 42%, rgba(10, 11, 8, 0.35) 100%),
+    radial-gradient(70% 55% at 12% 100%, rgba(128, 187, 60, 0.22) 0%, transparent 62%);
+  opacity: clamp(0, calc(1 - var(--hero-progress, 0)), 1);
+  transition: opacity 0.15s linear;
   pointer-events: none;
 }
 
-.hero-copy {
+.hero-content {
   position: relative;
   z-index: 2;
-  padding: 64px 40px 64px max(24px, calc((100vw - var(--container-w)) / 2 + 24px));
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: clamp(40px, 7vh, 88px);
+  opacity: clamp(0, calc(1 - var(--hero-progress, 0) * 1.5), 1);
+  transform: translateY(calc(var(--hero-progress, 0) * -13vh));
+  transition: transform 0.15s linear, opacity 0.15s linear;
+}
+
+.hero-copy {
+  max-width: 620px;
 }
 
 .hero-title {
-  margin-top: 24px;
+  margin-top: 20px;
   margin-left: -3px;
-  font-size: clamp(3.4rem, 6.4vw, 6rem);
+  font-size: clamp(2.7rem, 5.4vw, 4.8rem);
   font-weight: 700;
-  line-height: 0.94;
-  letter-spacing: -0.035em;
-  color: var(--heading);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--chrome-heading);
 }
 
 .hero-subtext {
-  margin-top: 28px;
-  max-width: 380px;
+  margin-top: 22px;
+  max-width: 400px;
   font-size: 1.02rem;
   line-height: 1.65;
-  color: var(--body);
+  color: var(--chrome-body);
 }
 
 .hero-actions {
@@ -633,93 +747,106 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 32px;
-  margin-top: 44px;
+  margin-top: 36px;
 }
 
-.hero-media {
-  position: relative;
-  height: min(78vh, 720px);
+.hero-stats {
+  display: flex;
+  gap: 36px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--chrome-border-soft);
+  max-width: 420px;
 }
 
-.hero-art {
-  position: relative;
-  height: 100%;
-  width: 100%;
-  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-right: 0;
+.hero-stat dt {
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--chrome-body);
 }
 
-.hero-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 60%;
-  transform: translateY(var(--parallax-y, 0px)) scale(var(--parallax-scale, 1.08));
-  transition: transform 0.1s linear;
-  filter: contrast(1.08) saturate(0.9);
-}
-
-.hero-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, transparent 30%, rgba(10, 10, 10, 0.3) 100%),
-    linear-gradient(90deg, rgba(10, 10, 10, 0.45) 0%, transparent 22%),
-    linear-gradient(0deg, rgba(128, 187, 60, 0.14) 0%, transparent 38%);
-  pointer-events: none;
+.hero-stat dd {
+  margin: 6px 0 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--chrome-heading);
+  letter-spacing: -0.01em;
 }
 
 .hero-badge {
   position: absolute;
+  z-index: 3;
   top: 24px;
-  right: 24px;
+  right: max(24px, calc((100vw - var(--container-w)) / 2 + 24px));
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 6px 14px 6px 8px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-soft);
-  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--chrome-border-soft);
+  background: rgba(0, 0, 0, 0.4);
   backdrop-filter: blur(8px);
   font-size: 0.66rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--heading);
+  color: var(--chrome-heading);
 }
 
-.hero-float-card {
+.hero-scroll-cue {
   position: absolute;
-  left: 0;
-  bottom: 56px;
-  z-index: 5;
+  z-index: 3;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
   display: flex;
-  gap: 28px;
-  padding: 22px 28px;
-  background: rgba(18, 18, 20, 0.72);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.7);
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--chrome-body);
+  opacity: clamp(0, calc(1 - var(--hero-progress, 0) * 3), 1);
+  transition: opacity 0.15s linear;
 }
 
-.hero-float-stat dt {
-  font-size: 0.66rem;
+.hero-scroll-cue span {
+  font-size: 0.64rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--body);
+  letter-spacing: 0.16em;
 }
 
-.hero-float-stat dd {
-  margin: 6px 0 0;
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--heading);
-  letter-spacing: -0.01em;
+.hero-scroll-cue .icon {
+  animation: scroll-cue-bob 2.2s ease-in-out infinite;
+}
+
+@keyframes scroll-cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-cue .icon {
+    animation: none;
+  }
+}
+
+/* Buttons and text-links normally take their color from the page's own
+   theme (--heading), but the ones inside the hero sit on a photo, not
+   the page background, so they stay on the fixed chrome ink always. */
+.hero .btn-solid {
+  color: var(--chrome-heading);
+  border-color: var(--chrome-border);
+}
+
+.hero .text-link {
+  color: var(--chrome-heading);
 }
 
 /* ===================================================================
@@ -846,7 +973,7 @@ body {
   line-height: 1;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.14);
+  -webkit-text-stroke: 1.5px var(--ink-stroke);
 }
 
 .eyebrow {
@@ -929,7 +1056,7 @@ body {
   line-height: 1;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.07);
+  -webkit-text-stroke: 1px var(--ink-stroke);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -971,7 +1098,7 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .featured-car-title {
@@ -1067,7 +1194,7 @@ body {
 
 .car-row:hover .car-specs,
 .car-card:hover .car-specs {
-  color: #b4b4b9;
+  color: var(--heading);
 }
 
 .car-inquire {
@@ -1120,7 +1247,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.05), transparent 72%);
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), var(--hover-tint), transparent 72%);
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
@@ -1176,7 +1303,7 @@ body {
   margin-top: 10px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-ink);
   opacity: 0;
   transform: translateY(-4px);
   transition: opacity 0.3s ease, transform 0.35s var(--ease-standard);
@@ -1198,7 +1325,7 @@ body {
   transform: none;
   opacity: 1;
   margin-top: 16px;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -1246,7 +1373,7 @@ body {
 }
 
 .service-row:hover .service-index {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .service-row h3 {
@@ -1271,8 +1398,6 @@ body {
 
 .service-row:hover .icon-btn {
   transform: rotate(0deg);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--heading);
 }
 
 /* ===================================================================
@@ -1404,7 +1529,7 @@ body {
 
 .form-input:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
 }
 
 .form-input:user-invalid {
@@ -1413,11 +1538,15 @@ body {
 
 select.form-input {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a2a2a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6,9 12,15 18,9'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d6055' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6,9 12,15 18,9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
   background-size: 16px;
   padding-right: 40px;
+}
+
+:root[data-theme="dark"] select.form-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a2a2a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6,9 12,15 18,9'/%3E%3C/svg%3E");
 }
 
 .form-textarea {
@@ -1440,7 +1569,8 @@ select.form-input {
 }
 
 /* ===================================================================
-   CTA banner
+   CTA banner — a dark chrome card inset into the light page, the same
+   contrast move the reference sites use for their own callout modules.
 =================================================================== */
 .cta-banner {
   padding: 0 0 120px;
@@ -1455,29 +1585,36 @@ select.form-input {
   flex-wrap: wrap;
   padding: 56px 48px;
   border-radius: var(--radius-xl);
-  border: 1px solid var(--border);
-  background: radial-gradient(90% 160% at 12% 15%, rgba(128, 187, 60, 0.08) 0%, transparent 70%), var(--surface);
+  border: 1px solid var(--chrome-border-soft);
+  background: radial-gradient(90% 160% at 12% 15%, rgba(128, 187, 60, 0.14) 0%, transparent 70%), var(--chrome-bg);
   overflow: hidden;
 }
 
 .cta-banner h2 {
   font-size: clamp(1.5rem, 2.6vw, 2rem);
   font-weight: 700;
-  color: var(--heading);
+  color: var(--chrome-heading);
   letter-spacing: -0.02em;
 }
 
 .cta-banner p {
   margin-top: 8px;
   font-size: 0.95rem;
-  color: var(--body);
+  color: var(--chrome-body);
+}
+
+.cta-banner .btn-solid {
+  color: var(--chrome-heading);
+  border-color: var(--chrome-border);
 }
 
 /* ===================================================================
-   Brand strip — quiet marquee, no boxed chrome
+   Brand strip — full-bleed dark band, same chrome as header/footer,
+   since it's a wall of other manufacturers' marks next to ours.
 =================================================================== */
 .brand-strip {
-  padding: 0 0 140px;
+  padding: 64px 0;
+  background: var(--chrome-bg);
 }
 
 .brand-strip-label {
@@ -1485,7 +1622,7 @@ select.form-input {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: var(--body);
+  color: var(--chrome-body);
   margin-bottom: 28px;
 }
 
@@ -1505,33 +1642,34 @@ select.form-input {
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--body);
+  color: var(--chrome-body);
   opacity: 0.5;
   transition: opacity 0.3s ease, color 0.3s ease;
 }
 
 .brand-logo:hover {
   opacity: 1;
-  color: var(--heading);
+  color: var(--chrome-heading);
 }
 
 /* ===================================================================
-   Footer
+   Footer — always dark chrome, houses the footer logo.
 =================================================================== */
 .site-footer {
-  background: var(--bg);
-  border-top: 1px solid var(--border);
+  background: var(--chrome-bg);
+  border-top: 1px solid var(--chrome-border-soft);
+  color: var(--chrome-body);
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr 1fr 0.8fr;
   gap: 32px;
-  padding: 64px 24px;
+  padding: 72px 24px;
 }
 
 .footer-col:not(:first-child) {
-  border-left: 1px solid var(--border-soft);
+  border-left: 1px solid var(--chrome-border-soft);
   padding-left: 32px;
 }
 
@@ -1540,6 +1678,7 @@ select.form-input {
   font-size: 0.88rem;
   line-height: 1.6;
   max-width: 260px;
+  color: var(--chrome-body);
 }
 
 .footer-brand {
@@ -1558,7 +1697,7 @@ select.form-input {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--body);
+  color: var(--chrome-body);
   margin-bottom: 20px;
 }
 
@@ -1569,11 +1708,10 @@ select.form-input {
   font-size: 0.88rem;
   line-height: 1.5;
   margin-bottom: 14px;
-  color: var(--body);
 }
 
 .footer-list .icon {
-  color: var(--body);
+  color: var(--chrome-body);
   margin-top: 3px;
 }
 
@@ -1583,12 +1721,12 @@ select.form-input {
 
 .footer-links a {
   font-size: 0.88rem;
-  color: var(--body);
+  color: var(--chrome-body);
   transition: color 0.2s ease;
 }
 
 .footer-links a:hover {
-  color: var(--heading);
+  color: var(--chrome-heading);
 }
 
 .social-row {
@@ -1597,17 +1735,17 @@ select.form-input {
 }
 
 .social-row .icon-btn {
-  border: 1px solid var(--border);
+  border: 1px solid var(--chrome-border);
 }
 
 .footer-bottom {
-  border-top: 1px solid var(--border-soft);
+  border-top: 1px solid var(--chrome-border-soft);
   padding: 22px 0;
 }
 
 .footer-bottom p {
   font-size: 0.78rem;
-  color: var(--body);
+  color: var(--chrome-body);
   text-align: center;
 }
 
@@ -1646,7 +1784,7 @@ select.form-input {
   height: 40px;
   flex-shrink: 0;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--chip-bg);
   color: var(--heading);
 }
 
@@ -1699,7 +1837,7 @@ select.form-input {
 
 .parts-search input:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
 }
 
 .parts-search .icon {
@@ -1732,7 +1870,7 @@ select.form-input {
 
 .filter-pill:hover {
   color: var(--heading);
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: var(--ink-stroke-strong);
   transform: translateY(-1px);
 }
 
@@ -1744,7 +1882,7 @@ select.form-input {
   background: var(--accent);
   border-color: var(--accent);
   color: #0d1e15;
-  box-shadow: 0 8px 20px -10px rgba(8, 231, 122, 0.55);
+  box-shadow: 0 8px 20px -10px rgba(128, 187, 60, 0.55);
 }
 
 .parts-grid {
@@ -1757,7 +1895,7 @@ select.form-input {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 45%), var(--surface);
+  background: linear-gradient(180deg, var(--hover-tint), transparent 45%), var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -1766,8 +1904,8 @@ select.form-input {
 
 .part-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+  border-color: var(--ink-stroke-strong);
+  box-shadow: var(--shadow-lift);
 }
 
 .part-card[hidden] {
@@ -1812,7 +1950,7 @@ select.form-input {
   padding: 4px 10px;
   margin-bottom: 12px;
   border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--chip-bg);
   border: 1px solid var(--border-soft);
   font-size: 0.7rem;
   font-weight: 600;
@@ -1843,7 +1981,7 @@ select.form-input {
   margin-top: 8px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-ink);
   opacity: 0;
   transform: translateY(-4px);
   transition: opacity 0.3s ease, transform 0.35s var(--ease-standard);
@@ -2023,7 +2161,7 @@ select.form-input {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .tuning-content h3 {
@@ -2205,7 +2343,7 @@ select.form-input {
   bottom: 0;
   left: var(--compare-pos, 50%);
   width: 2px;
-  background: var(--heading);
+  background: var(--chrome-heading);
   transform: translateX(-50%);
   pointer-events: none;
   opacity: 0.9;
@@ -2220,8 +2358,8 @@ select.form-input {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--heading);
-  color: var(--bg);
+  background: var(--chrome-heading);
+  color: var(--chrome-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2247,7 +2385,7 @@ select.form-input {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--heading);
+  color: var(--chrome-heading);
   pointer-events: none;
 }
 
@@ -2263,32 +2401,6 @@ select.form-input {
    Responsive
 =================================================================== */
 @media (max-width: 1180px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    min-height: auto;
-  }
-
-  .hero-copy {
-    padding: 56px 24px 40px;
-    max-width: 640px;
-  }
-
-  .hero-media {
-    height: 60vh;
-    min-height: 380px;
-  }
-
-  .hero-art {
-    border-radius: var(--radius-xl);
-    border-right: 1px solid var(--border);
-  }
-
-  .hero-float-card {
-    left: 24px;
-    right: 24px;
-    bottom: -32px;
-  }
-
   .cars-section {
     padding-top: 64px;
   }
@@ -2301,6 +2413,26 @@ select.form-input {
   .car-list,
   .cars-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    height: 88vh;
+    min-height: 480px;
+  }
+
+  .hero-content {
+    padding-bottom: 40px;
+  }
+
+  .hero-stats {
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .hero-scroll-cue {
+    display: none;
   }
 }
 
@@ -2339,7 +2471,7 @@ select.form-input {
     position: fixed;
     inset: var(--header-h) 0 0 0;
     height: calc(100dvh - var(--header-h));
-    background: var(--bg);
+    background: var(--chrome-bg);
     flex-direction: column;
     align-items: stretch;
     gap: 2px;
@@ -2365,7 +2497,7 @@ select.form-input {
   }
 
   .nav-link.is-active {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--chrome-hover-tint);
     color: var(--accent);
   }
 
@@ -2389,7 +2521,7 @@ select.form-input {
     gap: 10px;
     margin-top: 12px;
     padding-top: 20px;
-    border-top: 1px solid var(--border-soft);
+    border-top: 1px solid var(--chrome-border-soft);
     color: var(--accent);
   }
 
@@ -2414,12 +2546,15 @@ select.form-input {
 @media (max-width: 640px) {
   .hero-title {
     margin-left: 0;
-    font-size: clamp(2.6rem, 11vw, 3.4rem);
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
   }
 
-  .hero-float-card {
-    flex-direction: column;
-    gap: 14px;
+  .hero-stats {
+    gap: 20px;
+  }
+
+  .hero-stat dd {
+    font-size: 1.2rem;
   }
 
   .statement {
@@ -2476,7 +2611,7 @@ select.form-input {
   .footer-col:not(:first-child) {
     border-left: 0;
     padding-left: 0;
-    border-top: 1px solid var(--border-soft);
+    border-top: 1px solid var(--chrome-border-soft);
     padding-top: 24px;
   }
 }
