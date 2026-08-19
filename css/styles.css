@@ -897,7 +897,7 @@ body {
    Editorial statement — rhythm break between hero and content
 =================================================================== */
 .statement {
-  padding: 120px 0;
+  padding: 92px 0;
 }
 
 .statement-inner {
@@ -1020,7 +1020,7 @@ body {
    Cars section — featured vehicle + compact list, not a uniform grid
 =================================================================== */
 .cars-section {
-  padding: 0 0 140px;
+  padding: 0 0 96px;
 }
 
 .section-head {
@@ -1161,8 +1161,8 @@ body {
 
 .car-row-media {
   position: relative;
-  width: 84px;
-  height: 64px;
+  width: 128px;
+  height: 96px;
   flex-shrink: 0;
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -1342,7 +1342,7 @@ body {
    Services — editorial numbered list, not boxed cards
 =================================================================== */
 .services-section {
-  padding: 0 0 120px;
+  padding: 0 0 96px;
 }
 
 .services-list {
@@ -1423,7 +1423,7 @@ body {
 }
 
 .about-features {
-  padding: 72px 0 120px;
+  padding: 72px 0 96px;
 }
 
 /* ===================================================================
@@ -1573,7 +1573,7 @@ select.form-input {
    contrast move the reference sites use for their own callout modules.
 =================================================================== */
 .cta-banner {
-  padding: 0 0 120px;
+  padding: 0 0 96px;
 }
 
 .cta-banner-inner {
@@ -1643,8 +1643,7 @@ select.form-input {
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--chrome-body);
-  opacity: 0.5;
-  transition: opacity 0.3s ease, color 0.3s ease;
+  transition: color 0.3s ease;
 }
 
 .brand-logo:hover {
