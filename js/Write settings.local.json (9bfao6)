@@ -1,7 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(ssh -i /home/shara/Downloads/keypair.pem ubuntu@13.61.58.12 *)"
-    ]
-  }
-}

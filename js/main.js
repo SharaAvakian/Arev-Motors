@@ -1,6 +1,29 @@
 (() => {
   'use strict';
 
+  /* ---------------- Homepage hero stats: derived from inventory.js ---------------- */
+  const INVENTORY = window.AREV_INVENTORY || [];
+
+  const heroStatValues = document.querySelectorAll('.hero-stats .hero-stat dd');
+  if (heroStatValues.length >= 2 && INVENTORY.length) {
+    const brandCount = new Set(INVENTORY.map((v) => v.brand)).size;
+    heroStatValues[0].textContent = String(brandCount);
+    heroStatValues[1].textContent = String(INVENTORY.length);
+  }
+
+  /* ---------------- Cars page: availability badges from inventory.js ----------------
+     Quantity lives only in inventory.js; each label supplies its own translated
+     "{n} in stock" template plus a contact fallback, so this stays language-neutral
+     and works unchanged on the hy/ and ru/ pages, only the number moves. */
+  document.querySelectorAll('.car-availability-text').forEach((label) => {
+    const entry = INVENTORY.find((v) => v.id === label.getAttribute('data-availability-for'));
+    if (entry && entry.quantity != null) {
+      label.textContent = label.getAttribute('data-stock-template').replace('{n}', entry.quantity);
+    } else {
+      label.textContent = label.getAttribute('data-contact-label');
+    }
+  });
+
   /* ---------------- Mobile nav drawer ---------------- */
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
@@ -259,6 +282,83 @@
 
     if (initialCategory || initialQuery) {
       applyPartsFilter();
+    }
+  }
+
+  /* ---------------- Cars page: search + brand filter ---------------- */
+  const carsSearch = document.getElementById('carsSearch');
+  const carFilterPills = document.querySelectorAll('.cars-filters .filter-pill');
+  const carCards = document.querySelectorAll('.car-card');
+  const carsEmpty = document.getElementById('carsEmpty');
+
+  if (carCards.length) {
+    const initialParams = new URLSearchParams(window.location.search);
+    const initialBrand = initialParams.get('brand');
+    const initialQuery = initialParams.get('q');
+
+    if (initialBrand) {
+      const matchingPill = Array.from(carFilterPills).find((p) => p.dataset.filter === initialBrand);
+      if (matchingPill) {
+        carFilterPills.forEach((p) => p.classList.remove('is-active'));
+        matchingPill.classList.add('is-active');
+      }
+    }
+
+    if (initialQuery && carsSearch) {
+      carsSearch.value = initialQuery;
+    }
+
+    const updateCarsUrl = () => {
+      const activePill = document.querySelector('.cars-filters .filter-pill.is-active');
+      const brand = activePill ? activePill.dataset.filter : 'all';
+      const query = (carsSearch?.value || '').trim();
+
+      const newParams = new URLSearchParams();
+      if (brand && brand !== 'all') newParams.set('brand', brand);
+      if (query) newParams.set('q', query);
+
+      const newSearch = newParams.toString();
+      const newUrl = window.location.pathname + (newSearch ? `?${newSearch}` : '');
+      window.history.replaceState(null, '', newUrl);
+    };
+
+    const applyCarsFilter = () => {
+      const query = (carsSearch?.value || '').toLowerCase().trim();
+      const activePill = document.querySelector('.cars-filters .filter-pill.is-active');
+      const activeBrand = activePill ? activePill.dataset.filter : 'all';
+
+      let visibleCount = 0;
+
+      carCards.forEach((card) => {
+        const matchesBrand = activeBrand === 'all' || card.dataset.brand === activeBrand;
+        const haystack = (card.querySelector('h3')?.textContent || '').toLowerCase();
+        const matchesQuery = !query || haystack.includes(query);
+        const visible = matchesBrand && matchesQuery;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+
+      if (carsEmpty) {
+        carsEmpty.hidden = visibleCount !== 0;
+      }
+
+      updateCarsUrl();
+    };
+
+    carFilterPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        carFilterPills.forEach((p) => p.classList.remove('is-active'));
+        pill.classList.add('is-active');
+        applyCarsFilter();
+      });
+    });
+
+    if (carsSearch) {
+      carsSearch.addEventListener('input', applyCarsFilter);
+    }
+
+    if (initialBrand || initialQuery) {
+      applyCarsFilter();
     }
   }
 

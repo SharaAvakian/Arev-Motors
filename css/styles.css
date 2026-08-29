@@ -1352,6 +1352,25 @@ body {
   transform: translateY(0);
 }
 
+/* Unlike .car-highlight, availability is real inventory information the
+   customer needs at a glance, not a hover flourish, so it stays visible
+   at rest instead of fading in only on hover. */
+.car-availability {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.car-availability .icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
 .car-card-body .car-inquire {
   position: static;
   transform: none;
@@ -1835,7 +1854,8 @@ select.form-input {
 /* ===================================================================
    Parts page — filterable premium showcase
 =================================================================== */
-.parts-toolbar {
+.parts-toolbar,
+.cars-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1844,12 +1864,14 @@ select.form-input {
   margin-bottom: 40px;
 }
 
-.parts-search {
+.parts-search,
+.cars-search {
   position: relative;
   flex: 0 1 280px;
 }
 
-.parts-search input {
+.parts-search input,
+.cars-search input {
   width: 100%;
   height: 44px;
   padding: 0 16px 0 42px;
@@ -1862,16 +1884,19 @@ select.form-input {
   transition: border-color 0.2s ease;
 }
 
-.parts-search input::placeholder {
+.parts-search input::placeholder,
+.cars-search input::placeholder {
   color: var(--body);
 }
 
-.parts-search input:focus {
+.parts-search input:focus,
+.cars-search input:focus {
   outline: none;
   border-color: var(--accent-ink);
 }
 
-.parts-search .icon {
+.parts-search .icon,
+.cars-search .icon {
   position: absolute;
   left: 14px;
   top: 50%;
@@ -1880,7 +1905,8 @@ select.form-input {
   pointer-events: none;
 }
 
-.parts-filters {
+.parts-filters,
+.cars-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -2138,7 +2164,8 @@ select.form-input {
   border-top: 1px solid var(--border-soft);
 }
 
-.parts-empty {
+.parts-empty,
+.cars-empty {
   grid-column: 1 / -1;
   text-align: center;
   padding: 64px 24px;
@@ -2146,7 +2173,8 @@ select.form-input {
   font-size: 0.95rem;
 }
 
-.parts-empty[hidden] {
+.parts-empty[hidden],
+.cars-empty[hidden] {
   display: none;
 }
 
@@ -2666,12 +2694,14 @@ select.form-input {
 }
 
 @media (max-width: 640px) {
-  .parts-toolbar {
+  .parts-toolbar,
+  .cars-toolbar {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .parts-search {
+  .parts-search,
+  .cars-search {
     flex: 1 1 auto;
   }
 
