@@ -1,0 +1,94 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding-top: 12vh;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.panel {
+  width: 100%;
+  max-width: 560px;
+  height: fit-content;
+  margin-inline: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 40px 80px -30px var(--shadow-color);
+  overflow: hidden;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.inputIcon {
+  flex-shrink: 0;
+  color: var(--body-soft);
+}
+
+.input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 1rem;
+  color: var(--heading);
+}
+
+.input::placeholder {
+  color: var(--body-soft);
+}
+
+.closeButton {
+  flex-shrink: 0;
+  color: var(--body-soft);
+  transition: color 0.2s ease;
+}
+
+.closeButton:hover {
+  color: var(--heading);
+}
+
+.results {
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.empty {
+  padding: 24px 20px;
+  color: var(--body-soft);
+  font-size: 0.9rem;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  font-size: 0.92rem;
+  color: var(--heading);
+  transition: background-color 0.2s ease;
+}
+
+.result:hover {
+  background: var(--hover-tint);
+}
+
+.resultBrand {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.resultYear {
+  margin-left: auto;
+  color: var(--body-soft);
+  font-size: 0.82rem;
+}

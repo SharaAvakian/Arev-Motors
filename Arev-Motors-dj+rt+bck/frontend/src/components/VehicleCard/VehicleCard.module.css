@@ -1,0 +1,145 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease-standard),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border);
+  box-shadow: 0 30px 60px -30px var(--shadow-color);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.media {
+  aspect-ratio: 4 / 3;
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* A small shared grade so photos from different sourcing shoots read
+     as one consistent set rather than each carrying its own color cast. */
+  filter: saturate(0.96) contrast(1.03);
+  transition: transform 0.6s var(--ease-standard);
+}
+
+.card:hover .media img {
+  transform: scale(1.05);
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--body-soft);
+  font-size: 0.8rem;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  padding: var(--space-sm);
+  gap: var(--space-sm);
+}
+
+.brand {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  margin-bottom: var(--space-3xs);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin-bottom: var(--space-xs);
+}
+
+.specs {
+  display: flex;
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+  border-top: 1px solid var(--border-soft);
+}
+
+.specs dt {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--body-soft);
+}
+
+.specs dd {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--heading);
+  font-weight: 500;
+}
+
+.viewDetails {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.card:hover .viewDetails {
+  color: var(--accent-strong);
+}
+
+/* Large / featured treatment for when this card is the only, or one of
+   two, results: a horizontal split instead of the standard vertical
+   card, so a small inventory reads as a deliberate presentation rather
+   than one lonely card in a grid sized for a dozen listings. */
+.cardLarge {
+  flex-direction: row;
+}
+
+.cardLarge .media {
+  aspect-ratio: auto;
+  width: 55%;
+  flex-shrink: 0;
+}
+
+.cardLarge .body {
+  padding: var(--space-lg);
+}
+
+.cardLarge .name {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+@media (max-width: 640px) {
+  .cardLarge {
+    flex-direction: column;
+  }
+
+  .cardLarge .media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+}

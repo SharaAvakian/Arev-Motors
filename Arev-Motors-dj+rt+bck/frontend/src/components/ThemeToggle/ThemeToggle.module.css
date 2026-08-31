@@ -1,0 +1,19 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  color: var(--body);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.4s var(--ease-standard);
+}
+
+.toggle:hover {
+  background: var(--hover-tint);
+  color: var(--heading);
+  transform: rotate(20deg);
+}

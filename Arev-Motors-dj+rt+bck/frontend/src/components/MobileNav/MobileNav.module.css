@@ -1,0 +1,46 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 101;
+  width: min(360px, 85vw);
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.closeButton {
+  align-self: flex-end;
+  color: var(--body);
+  margin-bottom: 48px;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.link {
+  display: block;
+  padding: 14px 4px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--heading);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.langRow {
+  margin-top: auto;
+  padding-top: 24px;
+}

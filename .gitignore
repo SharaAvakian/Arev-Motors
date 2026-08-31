@@ -1,0 +1,105 @@
+# ── Python / Django ──────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*$py.class
+.Python
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+mediafiles/
+media/
+local_settings.py
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ── Celery / Redis ────────────────────────────────
+celerybeat-schedule
+celerybeat.pid
+*.rdb
+
+# ── Node / React ──────────────────────────────────
+node_modules/
+dist/
+build/
+.cache/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+# ── Secrets / keys ────────────────────────────────
+*.pem
+*.key
+credentials.json
+secrets.yaml
+
+# ── Editor / OS junk ──────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# ── Logs ──────────────────────────────────────────
+*.log
+# ── AI tooling (no AI trace in repo history) ─────
+.claude/
+CLAUDE.md
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.continue/
+.aider*
+.codeium/
+.amazonq/
+.copilot/
+.cody/
+.devin/
+.gemini/
+GEMINI.md
+.chatgpt/
+.mcp.json
+
+# ── Kubernetes ────────────────────────────────────
+kubeconfig
+kubeconfig.yaml
+*.kubeconfig
+.kube/
+charts/*.tgz
+secret.yaml
+secrets.yaml
+*-secret.yaml
+
+# ── Docker ────────────────────────────────────────
+docker-compose.override.yml
+.docker/
+pgdata/
+postgres-data/
+redis-data/
+
+# ── CI/CD artifacts ───────────────────────────────
+test-results/
+playwright-report/
+junit.xml
+
+# ── API keys / service accounts (extra) ──────────
+*.apikey
+apikeys.json
+service-account*.json
+*-service-account.json
+gcp-key.json
+aws-credentials*

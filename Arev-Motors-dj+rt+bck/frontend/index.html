@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Runs before any CSS loads so the correct theme applies on first
+         paint. Without this, a saved dark mode preference would flash
+         light for a frame before React mounts and corrects it. -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (err) {
+          /* localStorage unavailable (private mode, etc.). Fall back to light. */
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Noto Serif/Sans pull in their dedicated Armenian companion families
+         alongside the base families, since Armenian is not part of the base
+         Noto Sans/Serif unicode ranges on Google Fonts (verified against the
+         live API: base families cover Latin and Cyrillic, Armenian ships as
+         a separate family). The font-family stacks in tokens.css list both,
+         so the browser falls through per character automatically. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Noto+Serif+Armenian:wght@600;700&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Armenian:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <title>Arev Motors</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,106 @@
+/*
+ * Design tokens: light and dark theme system.
+ *
+ * Palette is anchored in the literal meaning of "Arev" (sun in Armenian)
+ * and in Yerevan itself rather than a generic dark-plus-neon-accent
+ * template: Stone is the pale volcanic tuff used across the city's older
+ * buildings, Amber is the low, direct sun in late afternoon, Ararat is
+ * the mountain's cool grey silhouette on the horizon, the one
+ * deliberately cool note against five warm tones. Dark mode is Dusk, a
+ * warm plum-brown sky rather than a straight inversion of light mode, so
+ * both themes read as two points in the same day rather than two
+ * unrelated designs.
+ *
+ * Toggle convention carried over from Stage 1: light is the default
+ * appearance, dark is opt-in only via the toggle ([data-theme="dark"] on
+ * <html>, persisted in localStorage), not a prefers-color-scheme read.
+ *
+ * Typography: Noto Serif for display (a serif is a deliberate break from
+ * the geometric sans every competitor in this category reaches for) and
+ * Noto Sans for body, both paired with their dedicated Armenian
+ * companion family, since the base families do not carry Armenian
+ * glyphs (verified against the live Google Fonts API: base Noto
+ * Sans/Serif ship Latin and Cyrillic but not Armenian, which is a
+ * separate family on Google Fonts). JetBrains Mono is scoped to
+ * numerals and short Latin technical strings only (spec values, part
+ * codes), not full UI text, since it has no Armenian coverage either.
+ */
+:root {
+  --stone: #f6f1ea;
+  --ink: #241f1a;
+  --umber: #5b5247;
+  --umber-soft: #8a8072;
+  --amber: #bd7f35;
+  --amber-strong: #a86c28;
+  --ararat: #8c97a1;
+
+  --bg: var(--stone);
+  --surface: #fbf8f3;
+  --surface-raised: #f1eae0;
+  --heading: var(--ink);
+  --body: var(--umber);
+  --body-soft: var(--umber-soft);
+  --border: rgba(36, 31, 26, 0.14);
+  --border-soft: rgba(36, 31, 26, 0.07);
+  --hover-tint: rgba(36, 31, 26, 0.045);
+  --header-bg: rgba(246, 241, 234, 0.94);
+  --shadow-color: rgba(36, 31, 26, 0.18);
+
+  --accent: var(--amber);
+  --accent-strong: var(--amber-strong);
+  --accent-ink: var(--ink);
+  --error: #a8412f;
+  --error-border: rgba(168, 65, 47, 0.3);
+
+  --font-display: "Noto Serif", "Noto Serif Armenian", "Georgia", serif;
+  --font-body: "Noto Sans", "Noto Sans Armenian", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --container-w: 1360px;
+
+  /* Spacing scale: every section-level gap derives from these instead of
+     one-off pixel values, so the vertical rhythm problem (400px of dead
+     air above the hero, a near-viewport gap below it) can't recur
+     silently the way ad hoc margins allowed it to. */
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-sm: 20px;
+  --space-md: 32px;
+  --space-lg: 48px;
+  --space-xl: 72px;
+  --space-2xl: 104px;
+  --space-3xl: 144px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --header-h: 76px;
+}
+
+:root[data-theme="dark"] {
+  --dusk: #2b2531;
+
+  --bg: var(--dusk);
+  --surface: #352e3b;
+  --surface-raised: #3e3641;
+  --heading: #f2ece2;
+  --body: #b7ab9c;
+  --body-soft: #8c8175;
+  --border: rgba(242, 236, 226, 0.12);
+  --border-soft: rgba(242, 236, 226, 0.06);
+  --hover-tint: rgba(242, 236, 226, 0.05);
+  --header-bg: rgba(43, 37, 49, 0.94);
+  --shadow-color: rgba(0, 0, 0, 0.55);
+
+  --accent: #c98f42;
+  --accent-strong: #d9a055;
+  --accent-ink: var(--ink);
+  --error: #d98f7f;
+  --error-border: rgba(217, 143, 127, 0.35);
+}

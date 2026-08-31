@@ -1,0 +1,46 @@
+.section {
+  padding-block: var(--space-2xl);
+  border-block: 1px solid var(--border-soft);
+}
+
+.layout {
+  max-width: 900px;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  margin-bottom: var(--space-md);
+}
+
+.statement {
+  border-top: 1px solid var(--border-soft);
+  padding-block: var(--space-md);
+}
+
+.statement p {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+  max-width: 34ch;
+}
+
+.statement:last-child {
+  padding-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-block: var(--space-xl);
+  }
+
+  .statement {
+    padding-block: var(--space-sm);
+  }
+}

@@ -1,0 +1,17 @@
+.status {
+  padding: 48px 24px;
+  text-align: center;
+  font-size: 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border);
+}
+
+.loading,
+.empty {
+  color: var(--body);
+}
+
+.error {
+  color: var(--error);
+  border-color: var(--error-border);
+}

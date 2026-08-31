@@ -1,0 +1,141 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transform: translateY(0);
+  transition:
+    transform 0.35s var(--ease-standard),
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/*
+ * Solid, not a glass or blur effect, once scrolled: a sticky header
+ * with backdrop-filter and hover transitioning children beneath it is
+ * a known source of GPU compositing artifacts in Chromium (stray paint
+ * flashes during hover). An opaque background sidesteps that failure
+ * class entirely instead of working around it after the fact. Starts
+ * transparent at the top of the page so the header reads as part of
+ * the hero composition rather than a bar sitting on top of it, then
+ * picks up a solid background once there is real content scrolling
+ * beneath it.
+ */
+.scrolled {
+  background: var(--header-bg);
+  border-bottom-color: var(--border-soft);
+}
+
+.header.hidden {
+  transform: translateY(-100%);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo {
+  height: 34px;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+@media (max-width: 720px) {
+  .nav {
+    display: none;
+  }
+}
+
+.navLink {
+  position: relative;
+  padding: 6px 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--body);
+  transition: color 0.25s ease;
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s var(--ease-standard);
+}
+
+.navLink:hover {
+  color: var(--heading);
+}
+
+.navLinkActive {
+  color: var(--heading);
+}
+
+.navLinkActive::after {
+  transform: scaleX(1);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.langSwitchDesktop {
+  display: flex;
+}
+
+@media (max-width: 720px) {
+  .langSwitchDesktop {
+    display: none;
+  }
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  color: var(--body);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.iconButton:hover {
+  background: var(--hover-tint);
+  color: var(--heading);
+}
+
+.mobileOnly {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .mobileOnly {
+    display: inline-flex;
+  }
+}
