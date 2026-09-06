@@ -1315,6 +1315,23 @@ body {
   pointer-events: none;
 }
 
+/* Newly announced models without a real photo yet: an honest "coming
+   soon" state rather than a broken image or a placeholder photo of a
+   different car. */
+.car-card-media.is-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--body);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 16px;
+}
+
+.car-card-media.is-placeholder::after {
+  content: none;
+}
+
 .car-card-body {
   position: relative;
   padding: 22px 24px 26px;

@@ -54,4 +54,58 @@ window.AREV_INVENTORY = [
     model: 'L6',
     quantity: null,
   },
+  {
+    id: 'changan-nevo-a07',
+    brand: 'Changan',
+    model: 'Nevo A07',
+    quantity: null,
+  },
+  {
+    id: 'changan-a06-ultra',
+    brand: 'Changan',
+    model: 'A06 Ultra',
+    quantity: null,
+  },
+  {
+    id: 'changan-qiyuan-q06',
+    brand: 'Changan',
+    model: 'Qiyuan Q06',
+    quantity: null,
+  },
+  {
+    id: 'byd-sealion-08',
+    brand: 'BYD',
+    model: 'Sealion 08',
+    quantity: null,
+  },
+  {
+    id: 'deepal-l06',
+    brand: 'Deepal',
+    model: 'L06',
+    quantity: null,
+  },
+  {
+    id: 'mg-07',
+    brand: 'MG',
+    model: '07',
+    quantity: null,
+  },
+  {
+    id: 'byd-han-l',
+    brand: 'BYD',
+    model: 'Han L',
+    quantity: null,
+  },
+  {
+    id: 'vw-id-aura-t6',
+    brand: 'Volkswagen',
+    model: 'ID. Aura T6',
+    quantity: null,
+  },
+  {
+    id: 'xiaomi-skynomad-n90',
+    brand: 'Xiaomi',
+    model: 'Skynomad N90',
+    quantity: null,
+  },
 ];
